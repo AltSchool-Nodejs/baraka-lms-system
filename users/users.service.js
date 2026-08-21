@@ -7,17 +7,22 @@
 const UserModel = require('./users.model');
 
 const createUser = async (userData) => {
-    const user = await UserModel.create(userData);
+    const user = await UserModel.create(userData); // function to create data in the db
     return user;
 }
 
 const getAllUsers = async () => {
-    const users = await UserModel.find();
+    const users = await UserModel.find(); // function to get all records in the db
     return users;
 }
 
 const getUserById = async (id) => {
     const user = await UserModel.findById(id);
+
+    if (!user.username) {
+        user.username = user.name.split(' ')[0] // first name
+    }
+    
     return user;
 }
 
