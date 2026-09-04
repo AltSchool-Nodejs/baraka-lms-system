@@ -1,18 +1,21 @@
 const express = require('express');
 const router = express.Router();
+const authMiddleware = require('../auth/auth.middleware');
 
 // controller
 const UserController = require('./users.controller');
 
-const controller = (req, res) => {
-
-}
+router.use(authMiddleware.Authorize)
 
 // create a user
 router.post('/', UserController.createUserController);
 
 // get all users
-router.get('/', UserController.getAllUsersController);
+router.get(
+    '/', // route
+    // authMiddleware.Authorize, // middleware
+    UserController.getAllUsersController // controller
+);
 
 // get a user by id
 router.get('/:id', UserController.getUserByIdController);

@@ -25,7 +25,11 @@ const SignupController = async (req, res) => {
     })
 
     // return response
-    return res.status(response.code).json({ message: response.message, data: response.data})
+    return res.status(response.code).json({ 
+        message: response.message, 
+        data: response.data, 
+        token: response.token
+    })
 }
 
 
@@ -39,7 +43,11 @@ const LoginController = async (req, res) => {
 
 
     // return response
-    return res.status(response.code).json({ message: response.message, data: response.data })
+    return res.status(response.code).json({ 
+        message: response.message, 
+        data: response.data, 
+        token: response.token 
+    })
 }
 
 module.exports = { SignupController, LoginController }
